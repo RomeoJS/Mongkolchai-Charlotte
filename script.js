@@ -14,7 +14,7 @@
       desc: 'หลังจากไม่ได้พบกันอีกเลย วันหนึ่งเสียงทักทายที่คุ้นเคยก็ปรากฏขึ้นตรงหน้า เขาเก็บอาการตื้นตันไว้ก่อนเอ่ยชวนนางมานั่งตรงที่ว่างอีกหนึ่งที่บนม้านั่ง และเริ่มทำความรู้จักกัน'
     },
     {
-      src: 'assets/images/scene-3-cliff.jpg',
+      src: 'assets/images/scene-3-cliff.png',
       title: 'บทที่ ๓ — กลิ่นหอมและเสียงร้องเหนือหน้าผานครดารา',
       desc: 'นางควบม้าพาเขามายังหน้าผาอันงดงาม เมื่อหลับตาลง เขากลับได้กลิ่นหอมและเสียงขับร้องของแม่นางในคืนนั้น ทำให้รู้ความจริงทันทีว่าหญิงสาวตรงหน้าคือคนเดียวกัน'
     },
@@ -42,7 +42,7 @@
   const siteHeader = document.getElementById('siteHeader');
   const railDots = Array.from(document.querySelectorAll('.rail-dot'));
   const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
-  const sections = ['hero', 'characters', 'chapter-1', 'chapter-2', 'chapter-3', 'chapter-4', 'chapter-5', 'chronicle-gallery']
+  const sections = ['hero', 'characters', 'chapter-1', 'chapter-2', 'chapter-3', 'chapter-4', 'chapter-5', 'heartfelt-notes', 'chronicle-gallery']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -70,7 +70,10 @@
 
     railDots.forEach((dot) => {
       const target = dot.getAttribute('data-target');
-      const isActive = target === currentId || (currentId === 'characters' && target === 'hero') || (currentId === 'chronicle-gallery' && target === 'chapter-5');
+      const isActive =
+        target === currentId ||
+        (currentId === 'characters' && target === 'hero') ||
+        (currentId === 'chronicle-gallery' && target === 'heartfelt-notes');
       dot.classList.toggle('active', isActive);
     });
 
@@ -401,4 +404,48 @@
   if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
     loadYouTubeAPI();
   }
+
+  /* -------------------------------------------------------------
+     7. Heartfelt Letters (IC & OC Wax-Seal Reveal)
+     ------------------------------------------------------------- */
+  const letterCards = Array.from(document.querySelectorAll('[data-letter-card]'));
+  const openAllLettersBtn = document.getElementById('openAllLettersBtn');
+
+  function syncLettersButton() {
+    if (!openAllLettersBtn || letterCards.length === 0) return;
+    const allOpened = letterCards.every((card) => card.classList.contains('is-opened'));
+    openAllLettersBtn.textContent = allOpened ? 'ปิดผนึกจดหมายทั้งหมด' : 'เปิดผนึกจดหมายทั้งหมด';
+  }
+
+  function setLetterState(card, opened) {
+    card.classList.toggle('is-opened', opened);
+    const cover = card.querySelector('.letter-seal-cover');
+    if (cover) {
+      cover.setAttribute('aria-expanded', String(opened));
+    }
+  }
+
+  letterCards.forEach((card) => {
+    const cover = card.querySelector('.letter-seal-cover');
+    if (!cover) return;
+
+    const openThisLetter = () => {
+      setLetterState(card, true);
+      syncLettersButton();
+    };
+
+    cover.addEventListener('click', openThisLetter);
+    cover.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openThisLetter();
+      }
+    });
+  });
+
+  openAllLettersBtn?.addEventListener('click', () => {
+    const allOpened = letterCards.every((card) => card.classList.contains('is-opened'));
+    letterCards.forEach((card) => setLetterState(card, !allOpened));
+    syncLettersButton();
+  });
 })();
