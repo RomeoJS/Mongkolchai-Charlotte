@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>มงคลชัย &amp; ชาร์ลอต — ตำนานรักแห่งนครดารา</title>
+  <meta name="description" content="เรื่องราวของ มงคลชัย อัศวรถกุล และ ชาร์ลอต วิทมอร์ ในดินแดนนครดารา จากเสียงเปียโนในโรงเหล้าสู่คำสารภาพรักในยามราตรี" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reading Progress Line -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Atmospheric Embers / Dust Canvas -->
+  <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Film Grain & Vignette -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="viewport-vignette" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-ornament">✦</span>
+        <span class="brand-text">
+          <span class="brand-th">นครดารา</span>
+          <span class="brand-en">NAKHON DARA</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="นำทางเนื้อหา">
+        <a href="#characters">ตัวละคร</a>
+        <a href="#chapter-1">บทที่ ๑</a>
+        <a href="#chapter-2">บทที่ ๒</a>
+        <a href="#chapter-3">บทที่ ๓</a>
+        <a href="#chapter-4">บทที่ ๔</a>
+        <a href="#chapter-5">บทที่ ๕</a>
+        <a href="#chronicle-gallery">หอจดหมายเหตุ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="audio-btn" id="audioToggle" type="button" aria-pressed="false" title="เปิดหรือปิดเสียงเปียโนคลอเบาๆ">
+          <span class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="audio-label">เสียงเปียโน</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Side Chapter Timeline Rail (Desktop) -->
+  <aside class="chapter-rail" aria-label="สารบัญบทเรื่อง">
+    <a href="#hero" class="rail-dot active" data-target="hero" data-label="ปฐมบท"><span>✦</span></a>
+    <a href="#chapter-1" class="rail-dot" data-target="chapter-1" data-label="บทที่ ๑ • โรงเหล้านครดารา"><span>I</span></a>
+    <a href="#chapter-2" class="rail-dot" data-target="chapter-2" data-label="บทที่ ๒ • เสียงทักทายหน้าม้านั่ง"><span>II</span></a>
+    <a href="#chapter-3" class="rail-dot" data-target="chapter-3" data-label="บทที่ ๓ • ความลับเหนือหน้าผา"><span>III</span></a>
+    <a href="#chapter-4" class="rail-dot" data-target="chapter-4" data-label="บทที่ ๔ • วันวานและความเขินอาย"><span>IV</span></a>
+    <a href="#chapter-5" class="rail-dot" data-target="chapter-5" data-label="บทที่ ๕ • คำกระซิบสารภาพรัก"><span>V</span></a>
+  </aside>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/images/scene-1-saloon.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content reveal">
+        <p class="hero-kicker">
+          <span class="line"></span>
+          <span>CHRONICLE OF NAKHON DARA • ดินแดนนครดารา</span>
+          <span class="line"></span>
+        </p>
+
+        <h1 class="hero-title">
+          <span class="title-top">มงคลชัย</span>
+          <span class="title-amp">&amp;</span>
+          <span class="title-bottom">ชาร์ลอต</span>
+        </h1>
+
+        <p class="hero-fullnames">
+          มงคลชัย อัศวรถกุล <span class="sep">✦</span> ชาร์ลอต วิทมอร์
+        </p>
+
+        <p class="hero-tagline">
+          “จากท่วงทำนองเปียโนในโรงเหล้าอันสลัว สู่กลิ่นหอมเหนือหน้าผา และคำกระซิบสารภาพรักในยามราตรี”
+        </p>
+
+        <div class="hero-cta">
+          <a href="#chapter-1" class="btn-primary">
+            <span>เริ่มต้นอ่านเรื่องราว</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+          <button type="button" class="btn-secondary" id="heroAudioBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>เปิดเสียงเปียโนคลอ</span>
+          </button>
+        </div>
+      </div>
+
+      <a href="#characters" class="scroll-cue" aria-label="เลื่อนลงเพื่อชมเรื่องราว">
+        <span class="scroll-text">SCROLL TO BEGIN</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- CHARACTER PROFILES SECTION -->
+    <section class="characters-section" id="characters">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">DRAMATIS PERSONAE</span>
+          <h2>สองชีวิตในดินแดนนครดารา</h2>
+          <div class="ornamental-divider"><span></span><i>✦</i><span></span></div>
+        </div>
+
+        <div class="characters-grid">
+          <article class="character-card reveal">
+            <div class="character-portrait">
+              <img src="assets/images/scene-2-bench.jpg" alt="มงคลชัย อัศวรถกุล" style="object-position: 28% 24%;" />
+              <div class="portrait-shade"></div>
+              <span class="character-badge">PROTAGONIST</span>
+            </div>
+            <div class="character-body">
+              <p class="character-en">MONGKOLCHAI ATSAWAROTKUN</p>
+              <h3>มงคลชัย อัศวรถกุล</h3>
+              <p class="character-role">ผู้พเนจรแห่งนครดารา</p>
+              <p class="character-desc">
+                ชายหนุ่มผู้อพยพมายังดินแดนนครดาราในฐานะคนธรรมดา แม้ในอดีตจะเคยมีฐานะมั่งคั่งมาก่อนก็ตาม ภายนอกดูเงียบขรึม เก็บอารมณ์เก่ง และถ่อมตน แต่กลับเป็นคนช่างสังเกตและจดจำทุกท่วงทำนอง กลิ่นหอม และรายละเอียดของหญิงสาวที่เขาตกหลุมรักได้อย่างไม่เคยลืมเลือน
+              </p>
+            </div>
+          </article>
+
+          <article class="character-card reveal">
+            <div class="character-portrait">
+              <img src="assets/images/scene-4b-closeness-portrait.jpg" alt="ชาร์ลอต วิทมอร์" style="object-position: 62% 28%;" />
+              <div class="portrait-shade"></div>
+              <span class="character-badge">MYSTERIOUS LADY</span>
+            </div>
+            <div class="character-body">
+              <p class="character-en">CHARLOTTE WHITMORE</p>
+              <h3>ชาร์ลอต วิทมอร์</h3>
+              <p class="character-role">สตรีลึกลับหลังเสียงเปียโน</p>
+              <p class="character-desc">
+                หญิงสาวผู้เปี่ยมด้วยเสน่ห์และความลึกลับ เจ้าของเสียงเปียโนและเสียงขับร้องอันสะกดใจในโรงเหล้าแห่งนครดารา แม้จะพยายามปกปิดตัวตนที่แท้จริงเอาไว้ แต่ความอ่อนโยน คำทักทายอันสดใส และอาการเขินอายเลิกลั่กทุกครั้งที่ถูกเอ่ยถึง กลับเผยหัวใจของนางให้เขาได้เห็นอย่างชัดเจน
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY TIMELINE WRAPPER -->
+    <div class="story-chronicle">
+      <!-- CHAPTER I (รูปที่ 2) -->
+      <section class="chapter chapter--saloon" id="chapter-1">
+        <div class="container">
+          <div class="chapter-header reveal">
+            <div class="chapter-meta">
+              <span class="chapter-roman">CHAPTER I</span>
+              <span class="meta-dot">•</span>
+              <span class="chapter-location">โรงเหล้าแห่งนครดารา</span>
+            </div>
+            <h2 class="chapter-title">บทที่ ๑ : ท่วงทำนองแรกพบในโรงเหล้า</h2>
+          </div>
+
+          <figure class="scene-frame scene-frame--cinematic reveal" data-lightbox-index="0">
+            <div class="frame-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <img src="assets/images/scene-1-saloon.jpg" alt="มงคลชัยมองดูชาร์ลอตเล่นเปียโนในโรงเหล้าแห่งนครดารา" loading="eager" />
+            <button type="button" class="expand-btn" aria-label="ขยายภาพบทที่ ๑">
+              <span>ขยายภาพ</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </button>
+          </figure>
+
+          <div class="chapter-narrative reveal">
+            <div class="narrative-lead">
+              <p class="drop-cap">
+                วันนั้นคือวันแรกที่ผมได้อพยพมายังดินแดนนครดารา ตัวผมในยามนั้นเป็นเพียงคนธรรมดา ฐานะไม่ได้ร่ำรวยอะไรนัก ถึงแม้ในอดีตจะเคยเป็นเช่นนั้นมาก่อนก็ตาม...
+              </p>
+              <p>
+                แต่แล้วในโรงเหล้าท่ามกลางแสงเทียนสลัวและควันจางในวันนั้น สายตาของผมกลับไปหยุดอยู่ที่หญิงสาวผู้เปี่ยมด้วยเสน่ห์นางหนึ่ง นางกำลังนั่งบรรเลงเปียโนอย่างสง่างาม เสียงของเธอสะกดใจของผมไว้ได้อย่างน่าประหลาด ไม่น่าเชื่อเลยว่าเพียงแค่เสียงของหญิงสาวผู้หนึ่ง จะสามารถทำให้ผมตกหลุมรักนางได้ในทันที
+              </p>
+              <p>
+                ทว่าห้วงความคิดนั้นก็ต้องหยุดชะงักลง... เมื่อผมลองก้มมองดูตัวเอง แล้วเงยหน้าหันกลับไปมองนางอีกครั้ง ความจริงก็ตอกย้ำให้ผมได้รู้ว่า ณ เวลานี้ ผมกับนางยังคงอยู่กันคนละชั้น...
+              </p>
+            </div>
+
+            <blockquote class="story-quote">
+              <span class="quote-mark">“</span>
+              <p>เสียงของเธอสะกดใจของผมไว้ได้ในพริบตา แต่เมื่อหันกลับมาดูตัวเอง ก็รู้ดีว่าตอนนี้เราสองคนยังอยู่คนละชั้น...</p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER II (รูปที่ 4) -->
+      <section class="chapter chapter--bench" id="chapter-2">
+        <div class="container">
+          <div class="chapter-header reveal">
+            <div class="chapter-meta">
+              <span class="chapter-roman">CHAPTER II</span>
+              <span class="meta-dot">•</span>
+              <span class="chapter-location">ม้านั่งไม้หน้าธนาคาร</span>
+            </div>
+            <h2 class="chapter-title">บทที่ ๒ : “ฮายๆ” เสียงที่คุ้นเคยกับที่ว่างข้างกาย</h2>
+          </div>
+
+          <div class="chapter-split reveal">
+            <figure class="scene-frame scene-frame--split" data-lightbox-index="1">
+              <div class="frame-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <img src="assets/images/scene-2-bench.jpg" alt="ชาร์ลอตเข้ามาทักทายมงคลชัยขณะนั่งแกะสลักไม้ตรงม้านั่งหน้าธนาคาร" loading="lazy" />
+              <button type="button" class="expand-btn" aria-label="ขยายภาพบทที่ ๒">
+                <span>ขยายภาพ</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </button>
+            </figure>
+
+            <div class="chapter-narrative chapter-narrative--side">
+              <div class="whisper-pill">
+                <span class="pill-speaker">เสียงทักทายอันคุ้นเคย</span>
+                <span class="pill-text">“ฮายๆ”</span>
+              </div>
+
+              <p class="drop-cap">
+                หลังจากวันนั้นผ่านไป ผมก็ไม่ได้พบเจอนางผู้นั้นอีกเลย ราวกับว่าค่ำคืนในโรงเหล้าเป็นเพียงความฝันที่เลือนรางไปตามกาลเวลา
+              </p>
+              <p>
+                แต่แล้วในวันหนึ่ง... <em>“ฮายๆ”</em> เสียงทักทายของหญิงสาวที่เขาคุ้นเคยก็ดังขึ้นตรงหน้า การปรากฏตัวของนางทำให้หัวใจของเขาตื้นตันเป็นอย่างมาก ทว่าเขาก็ยังคงต้องเก็บอาการเอาไว้อย่างเงียบขรึม
+              </p>
+              <p>
+                เขาเอ่ยปากชวนนางให้มานั่งพักด้วยกันตรงม้านั่งไม้ เพราะยังมีที่ว่างเหลืออยู่เพียงอีกหนึ่งที่เท่านั้น และนับจากวินาทีนั้นเอง... ที่เราทั้งสองได้เริ่มต้นทำความรู้จักกันอย่างแท้จริง
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER III (รูปที่ 5) -->
+      <section class="chapter chapter--cliff" id="chapter-3">
+        <div class="container">
+          <div class="chapter-header reveal">
+            <div class="chapter-meta">
+              <span class="chapter-roman">CHAPTER III</span>
+              <span class="meta-dot">•</span>
+              <span class="chapter-location">หน้าผาเหนือหุบเขานครดารา</span>
+            </div>
+            <h2 class="chapter-title">บทที่ ๓ : สายลม กลิ่นหอม และความลับที่ถูกเปิดเผย</h2>
+          </div>
+
+          <figure class="scene-frame scene-frame--cinematic reveal" data-lightbox-index="2">
+            <div class="frame-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <img src="assets/images/scene-3-cliff.jpg" alt="มงคลชัยและชาร์ลอตยืนเคียงข้างกันบนหน้าผามองทิวทัศน์ภูเขาหิมะและป่าสน" loading="lazy" />
+            <button type="button" class="expand-btn" aria-label="ขยายภาพบทที่ ๓">
+              <span>ขยายภาพ</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </button>
+          </figure>
+
+          <div class="chapter-narrative reveal">
+            <div class="narrative-lead">
+              <p class="drop-cap">
+                หลังจากที่ได้ทำความรู้จักกัน นางก็ควบม้าพาเขามายังหน้าผาสูง ภาพเบื้องหน้าเต็มไปด้วยทิวทัศน์ของขุนเขา สายหมอก และป่าสนที่เขาไม่เคยได้เห็นมาก่อน มันช่างงดงามและตระการตาเกินคำบรรยาย
+              </p>
+              <p>
+                ท่ามกลางสายลมเย็น นางบอกให้เขาหลับตาลง... ในความเงียบสงบนั้นเอง เขากลับรับรู้ได้ถึงกลิ่นหอมที่ไม่ได้สัมผัสมานาน มันคือกลิ่นเดียวกับแม่นางผู้นั้นไม่ผิดเพี้ยน ก่อนที่เสียงขับร้องอันไพเราะของแม่นางผู้นั้นจะดังแผ่วขึ้นมาท่ามกลางหุบเขา
+              </p>
+              <p>
+                ณ วินาทีนั้น เขาก็รู้ได้ทันทีว่า แม่นางลึกลับที่เขาเคยพบในวันนั้น แท้จริงแล้วก็คือหญิงสาวที่ยืนอยู่เคียงข้างเขาในตอนนี้เอง ทว่านางก็ยังคงไม่ยอมเอ่ยปากบอกความจริง ทั้งที่ตัวนางเองก็มีพิรุธให้เห็นอยู่หลายจุด...
+              </p>
+            </div>
+
+            <div class="sensory-clues">
+              <div class="clue-item">
+                <span class="clue-label">สัมผัสที่ ๑</span>
+                <strong>กลิ่นหอมที่คุ้นเคย</strong>
+                <span>กลิ่นเดียวกับสตรีในโรงเหล้าคืนนั้น</span>
+              </div>
+              <div class="clue-item">
+                <span class="clue-label">สัมผัสที่ ๒</span>
+                <strong>เสียงขับร้องต้องมนต์</strong>
+                <span>ท่วงทำนองที่เคยสะกดใจเขาตั้งแต่แรกพบ</span>
+              </div>
+              <div class="clue-item">
+                <span class="clue-label">ความจริงในใจ</span>
+                <strong>พิรุธที่ซ่อนไม่มิด</strong>
+                <span>เขารู้ทุกอย่างแล้ว แต่เลือกที่จะนิ่งเงียบรอฟังจากปากนาง</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER IV (รูปที่ 3 และ 6) -->
+      <section class="chapter chapter--closeness" id="chapter-4">
+        <div class="container">
+          <div class="chapter-header reveal">
+            <div class="chapter-meta">
+              <span class="chapter-roman">CHAPTER IV</span>
+              <span class="meta-dot">•</span>
+              <span class="chapter-location">วันถัดมา • ริมสายน้ำและยามใกล้ชิด</span>
+            </div>
+            <h2 class="chapter-title">บทที่ ๔ : คำถามระหว่างตกปลา กับอาการเขินอายที่ซ่อนไม่มิด</h2>
+          </div>
+
+          <!-- Dual-View Toggle for Paired Images [3, 6] -->
+          <div class="diptych-controls reveal">
+            <span class="diptych-note">ภาพคู่บันทึกความใกล้ชิด (๒ มุมมอง)</span>
+            <div class="view-switcher" role="group" aria-label="รูปแบบการแสดงภาพคู่">
+              <button type="button" class="switch-btn active" data-layout="diptych">มุมมองคู่ขนาน</button>
+              <button type="button" class="switch-btn" data-layout="stacked">มุมมองขนาดเต็ม</button>
+            </div>
+          </div>
+
+          <div class="diptych-grid reveal" id="diptychGrid">
+            <figure class="scene-frame scene-frame--wide" data-lightbox-index="3">
+              <div class="frame-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <img src="assets/images/scene-4a-closeness-wide.jpg" alt="มงคลชัยและชาร์ลอตนั่งชิดใกล้สบตากันในแสงอุ่น (มุมกว้าง)" loading="lazy" />
+              <figcaption class="frame-tag">มุมมองที่ ๑ • สายตาที่สบกัน</figcaption>
+              <button type="button" class="expand-btn" aria-label="ขยายภาพที่ ๓">
+                <span>ขยายภาพ</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </button>
+            </figure>
+
+            <figure class="scene-frame scene-frame--portrait" data-lightbox-index="4">
+              <div class="frame-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <img src="assets/images/scene-4b-closeness-portrait.jpg" alt="ชาร์ลอตเงยหน้าสบตามงคลชัยด้วยความเขินอายและอ่อนหวาน (มุมใกล้)" loading="lazy" />
+              <figcaption class="frame-tag">มุมมองที่ ๒ • ระยะใกล้ของหัวใจ</figcaption>
+              <button type="button" class="expand-btn" aria-label="ขยายภาพที่ ๖">
+                <span>ขยายภาพ</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </button>
+            </figure>
+          </div>
+
+          <div class="chapter-narrative reveal">
+            <div class="narrative-lead">
+              <p class="drop-cap">
+                วันถัดมา ทั้งสองได้ออกไปตกปลาด้วยกันอย่างเรียบง่ายและอบอุ่น ระหว่างที่นั่งรอสายเบ็ดริมน้ำ นางก็เอ่ยปากถามเขาถึงแม่นางลึกลับผู้นั้นด้วยความอยากรู้ ว่าเหตุใดเขาถึงได้กลับมาตกหลุมรักนางอีกครั้งหนึ่ง
+              </p>
+              <p>
+                แต่สิ่งที่ทำให้เขาแอบยิ้มอยู่ในใจก็คือ... ทุกครั้งที่เขาเอ่ยปากพูดถึงแม่นางผู้นั้นด้วยน้ำเสียงจริงจังและเปี่ยมความรู้สึก หญิงสาวตรงหน้าก็มักจะเผลอแสดงอาการเขินอายและเลิกลั่กออกมาโดยไม่รู้ตัว จนเขาสามารถสังเกตเห็นได้อย่างชัดเจนทุกครั้งไป
+              </p>
+            </div>
+
+            <blockquote class="story-quote story-quote--plum">
+              <span class="quote-mark">“</span>
+              <p>ทุกถ้อยคำที่เขาเอ่ยถึงแม่นางผู้นั้น กลับทำให้หญิงสาวตรงหน้าเขินอายและเลิกลั่กจนปิดบังไว้ไม่อยู่...</p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER V (รูปที่ 1 - FINALE) -->
+      <section class="chapter chapter--finale" id="chapter-5">
+        <div class="finale-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="chapter-header reveal">
+            <div class="chapter-meta">
+              <span class="chapter-roman">CHAPTER V • FINALE</span>
+              <span class="meta-dot">•</span>
+              <span class="chapter-location">ห้องนอนยามราตรี</span>
+            </div>
+            <h2 class="chapter-title">บทที่ ๕ : คำกระซิบความจริง และคำสารภาพรัก</h2>
+          </div>
+
+          <figure class="scene-frame scene-frame--finale reveal" data-lightbox-index="5">
+            <div class="frame-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <img src="assets/images/scene-5-confession.jpg" alt="มงคลชัยโน้มตัวกระซิบข้างหูชาร์ลอต: ข้ารู้ตั้งแต่วันแรกแล้ว ว่าเจ้าคือคนที่ข้าตามหามาตลอด" loading="lazy" />
+            <button type="button" class="expand-btn" aria-label="ขยายภาพบทที่ ๕">
+              <span>ขยายภาพ</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </button>
+          </figure>
+
+          <div class="finale-quote-card reveal">
+            <p class="finale-quote-label">คำกระซิบในความเงียบสงัด</p>
+            <blockquote class="finale-quote-text">
+              “ข้ารู้ตั้งแต่วันแรกแล้ว ว่าเจ้าคือคนที่ข้าตามหามาตลอด”
+            </blockquote>
+          </div>
+
+          <div class="chapter-narrative reveal">
+            <div class="narrative-lead">
+              <p class="drop-cap">
+                ต่อมาในคืนหนึ่ง เขาได้มาส่งหญิงสาวเข้านอนด้วยความอ่อนโยน ทว่าเขาหารู้ไม่ว่านางเองยังคงหลับไม่สนิทดีนัก...
+              </p>
+              <p>
+                ท่ามกลางความเงียบงันของค่ำคืน ตัวเขาค่อยๆ โน้มกายลงไปใกล้ๆ ใบหูของนาง ก่อนจะกระซิบบอกความจริงทุกอย่างที่เก็บงำไว้ในใจ รวมถึงความจริงที่ว่าเขารู้มาโดยตลอดว่านางคือแม่นางผู้นั้นตั้งแต่แรกพบ
+              </p>
+              <p>
+                และในบทสรุปสุดท้ายของค่ำคืนนั้น... เขาก็เอ่ยคำบอกรักหญิงสาวอย่างแผ่วเบาและจริงใจ ก่อนจะค่อยๆ ถอยห่างและเดินออกจากห้องไป ทิ้งไว้เพียงหัวใจที่เต้นแรงและความรู้สึกที่ไม่มีวันเหมือนเดิมอีกต่อไป
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CHRONICLE GALLERY & EPILOGUE -->
+    <section class="epilogue-section" id="chronicle-gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">ARCHIVE OF MEMORIES</span>
+          <h2>ลำดับความทรงจำทั้ง ๖ ภาพ</h2>
+          <p class="section-sub">คลิกที่ภาพใดก็ได้เพื่อรับชมในโหมดโรงภาพยนตร์</p>
+          <div class="ornamental-divider"><span></span><i>✦</i><span></span></div>
+        </div>
+
+        <div class="gallery-strip reveal">
+          <button type="button" class="gallery-thumb" data-lightbox-index="0">
+            <img src="assets/images/scene-1-saloon.jpg" alt="บทที่ ๑: โรงเหล้านครดารา" loading="lazy" />
+            <span class="thumb-meta"><strong>I</strong>โรงเหล้านครดารา</span>
+          </button>
+          <button type="button" class="gallery-thumb" data-lightbox-index="1">
+            <img src="assets/images/scene-2-bench.jpg" alt="บทที่ ๒: ม้านั่งหน้าธนาคาร" loading="lazy" />
+            <span class="thumb-meta"><strong>II</strong>เสียงทักทายหน้าม้านั่ง</span>
+          </button>
+          <button type="button" class="gallery-thumb" data-lightbox-index="2">
+            <img src="assets/images/scene-3-cliff.jpg" alt="บทที่ ๓: หน้าผาเหนือหุบเขา" loading="lazy" />
+            <span class="thumb-meta"><strong>III</strong>ความลับเหนือหน้าผา</span>
+          </button>
+          <button type="button" class="gallery-thumb" data-lightbox-index="3">
+            <img src="assets/images/scene-4a-closeness-wide.jpg" alt="บทที่ ๔ (ก): ความใกล้ชิด" loading="lazy" />
+            <span class="thumb-meta"><strong>IV-A</strong>ความเขินอาย (มุมกว้าง)</span>
+          </button>
+          <button type="button" class="gallery-thumb" data-lightbox-index="4">
+            <img src="assets/images/scene-4b-closeness-portrait.jpg" alt="บทที่ ๔ (ข): สายตาอันอ่อนหวาน" loading="lazy" />
+            <span class="thumb-meta"><strong>IV-B</strong>ความเขินอาย (มุมใกล้)</span>
+          </button>
+          <button type="button" class="gallery-thumb" data-lightbox-index="5">
+            <img src="assets/images/scene-5-confession.jpg" alt="บทที่ ๕: คำกระซิบสารภาพรัก" loading="lazy" />
+            <span class="thumb-meta"><strong>V</strong>คำสารภาพรัก</span>
+          </button>
+        </div>
+
+        <footer class="story-footer reveal">
+          <p class="footer-monogram">M &amp; C</p>
+          <p class="footer-names">มงคลชัย อัศวรถกุล &amp; ชาร์ลอต วิทมอร์</p>
+          <p class="footer-place">ดินแดนนครดารา • จบบริบูรณ์บทปฐม</p>
+          <a href="#hero" class="btn-secondary btn-top">ย้อนกลับสู่บทแรก</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- CINEMA LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="รับชมภาพเต็มจอ">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="ภาพก่อนหน้า">‹</button>
+        <img src="" alt="" id="lightboxImg" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="ภาพถัดไป">›</button>
+      </div>
+
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
