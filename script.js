@@ -232,111 +232,173 @@
   }
 
   /* -------------------------------------------------------------
-     6. Gentle Web Audio Saloon Felt-Piano Ambience
+     6. YouTube Piano Cover Player — "Perfect" by Ed Sheeran
      ------------------------------------------------------------- */
-  const audioToggle = document.getElementById('audioToggle');
-  const heroAudioBtn = document.getElementById('heroAudioBtn');
-  let audioCtx = null;
-  let isPlaying = false;
-  let loopTimer = null;
-
-  // Melancholic Western-Romantic D minor progression (frequencies in Hz)
-  const PROGRESSION = [
-    [146.83, 220.0, 293.66, 349.23, 440.0, 349.23],   // Dm
-    [116.54, 233.08, 293.66, 349.23, 466.16, 349.23], // Bbmaj7
-    [130.81, 196.0, 261.63, 329.63, 392.0, 329.63],   // C
-    [110.0, 220.0, 277.18, 329.63, 440.0, 329.63]     // A7 / Am color
+  // สามารถเปลี่ยน Video ID ด้านล่างเป็นลิงก์ YouTube อื่นที่ชอบได้ตลอดเวลา
+  const YOUTUBE_VIDEO_IDS = [
+    'bzNYL66fCJI', // Perfect (Piano Cover by Riyandi Kusuma) - Ed Sheeran
+    'wMfmS7ZG-3E'  // สำรอง: Ed Sheeran - Perfect (The Theorist Piano Cover)
   ];
 
-  let barIdx = 0;
-  let noteIdx = 0;
+  const audioToggle = document.getElementById('audioToggle');
+  const heroAudioBtn = document.getElementById('heroAudioBtn');
+  const musicDock = document.getElementById('musicDock');
+  const dockPlayBtn = document.getElementById('dockPlayBtn');
+  const dockStatus = document.getElementById('dockStatus');
+  const dockVideoToggle = document.getElementById('dockVideoToggle');
+  const volumeSlider = document.getElementById('volumeSlider');
 
-  function playPianoNote(freq) {
-    if (!audioCtx || !isPlaying) return;
-    const now = audioCtx.currentTime;
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytApiRequested = false;
+  let pendingPlay = false;
+  let isPlaying = false;
+  let currentVideoIdx = 0;
 
-    const osc = audioCtx.createOscillator();
-    const harmonic = audioCtx.createOscillator();
-    const filter = audioCtx.createBiquadFilter();
-    const gain = audioCtx.createGain();
+  function setAudioUI(playing, statusText) {
+    isPlaying = playing;
 
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-
-    harmonic.type = 'sine';
-    harmonic.frequency.setValueAtTime(freq * 2, now);
-
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1150, now);
-    filter.frequency.exponentialRampToValueAtTime(340, now + 2.4);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.065, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.8);
-
-    const harmonicGain = audioCtx.createGain();
-    harmonicGain.gain.setValueAtTime(0.18, now);
-
-    osc.connect(filter);
-    harmonic.connect(harmonicGain);
-    harmonicGain.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    harmonic.start(now);
-    osc.stop(now + 2.9);
-    harmonic.stop(now + 2.9);
-  }
-
-  function stepMelody() {
-    if (!isPlaying) return;
-    const chord = PROGRESSION[barIdx % PROGRESSION.length];
-    const freq = chord[noteIdx % chord.length];
-    playPianoNote(freq);
-
-    noteIdx += 1;
-    if (noteIdx >= chord.length) {
-      noteIdx = 0;
-      barIdx += 1;
-    }
-
-    loopTimer = window.setTimeout(stepMelody, 780);
-  }
-
-  function setAudioUI(playing) {
     if (audioToggle) {
       audioToggle.classList.toggle('playing', playing);
       audioToggle.setAttribute('aria-pressed', String(playing));
       const label = audioToggle.querySelector('.audio-label');
-      if (label) label.textContent = playing ? 'กำลังบรรเลง' : 'เสียงเปียโน';
+      if (label) label.textContent = playing ? 'กำลังเล่น Perfect' : 'Perfect (Piano)';
     }
+
     if (heroAudioBtn) {
       const span = heroAudioBtn.querySelector('span');
-      if (span) span.textContent = playing ? 'ปิดเสียงเปียโนคลอ' : 'เปิดเสียงเปียโนคลอ';
+      if (span) span.textContent = playing ? 'หยุดเพลง Perfect' : 'เปิดเพลง Perfect (Piano)';
+    }
+
+    if (musicDock) {
+      musicDock.classList.toggle('playing', playing);
+    }
+
+    if (dockStatus) {
+      dockStatus.textContent =
+        statusText || (playing ? 'กำลังบรรเลง • Piano Cover' : 'Piano Cover • แตะเพื่อเปิดเพลงคลอ');
     }
   }
 
+  function loadYouTubeAPI() {
+    if (ytApiRequested) return;
+    ytApiRequested = true;
+
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+
+  function createYouTubePlayer() {
+    if (!window.YT || !window.YT.Player || ytPlayer) return;
+
+    const playerVars = {
+      autoplay: 0,
+      controls: 1,
+      rel: 0,
+      modestbranding: 1,
+      playsinline: 1,
+      loop: 1,
+      playlist: YOUTUBE_VIDEO_IDS[currentVideoIdx]
+    };
+
+    // ส่ง origin เฉพาะเมื่อเปิดผ่าน http/https (เช่น GitHub Pages)
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      playerVars.origin = window.location.origin;
+    }
+
+    ytPlayer = new window.YT.Player('ytPlayer', {
+      height: '170',
+      width: '320',
+      videoId: YOUTUBE_VIDEO_IDS[currentVideoIdx],
+      playerVars,
+      events: {
+        onReady: (event) => {
+          ytReady = true;
+          const vol = volumeSlider ? Number(volumeSlider.value) : 65;
+          event.target.setVolume(vol);
+          if (pendingPlay) {
+            pendingPlay = false;
+            event.target.playVideo();
+          }
+        },
+        onStateChange: (event) => {
+          if (event.data === window.YT.PlayerState.PLAYING) {
+            setAudioUI(true, 'กำลังบรรเลง • Piano Cover');
+          } else if (event.data === window.YT.PlayerState.BUFFERING) {
+            if (dockStatus) dockStatus.textContent = 'กำลังโหลดท่วงทำนองเปียโน...';
+          } else if (event.data === window.YT.PlayerState.PAUSED) {
+            setAudioUI(false, 'หยุดชั่วคราว • แตะเพื่อเล่นต่อ');
+          } else if (event.data === window.YT.PlayerState.ENDED) {
+            // วนซ้ำอัตโนมัติ
+            event.target.seekTo(0);
+            event.target.playVideo();
+          }
+        },
+        onError: () => {
+          // สลับไปใช้คลิปสำรองโดยอัตโนมัติหากคลิปหลักติดข้อจำกัด
+          if (currentVideoIdx + 1 < YOUTUBE_VIDEO_IDS.length) {
+            currentVideoIdx += 1;
+            if (dockStatus) dockStatus.textContent = 'กำลังสลับแหล่งเปียโนสำรอง...';
+            ytPlayer.loadVideoById(YOUTUBE_VIDEO_IDS[currentVideoIdx]);
+          } else {
+            setAudioUI(false, 'เปิดหน้าต่าง YouTube เพื่อกดเล่นโดยตรง');
+            musicDock?.classList.add('show-video');
+            dockVideoToggle?.setAttribute('aria-expanded', 'true');
+          }
+        }
+      }
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = () => {
+    createYouTubePlayer();
+  };
+
   function toggleAudio() {
+    if (!ytApiRequested) {
+      loadYouTubeAPI();
+    }
+
+    if (!ytReady) {
+      pendingPlay = true;
+      if (dockStatus) dockStatus.textContent = 'กำลังเชื่อมต่อ YouTube...';
+      // หากเปิดหน้าเว็บแบบ file:// บางเบราว์เซอร์ต้องกดเล่นในหน้าต่าง YouTube โดยตรง
+      if (window.location.protocol === 'file:') {
+        musicDock?.classList.add('show-video');
+        dockVideoToggle?.setAttribute('aria-expanded', 'true');
+      }
+      return;
+    }
+
     if (!isPlaying) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      isPlaying = true;
-      setAudioUI(true);
-      stepMelody();
+      ytPlayer.playVideo();
     } else {
-      isPlaying = false;
-      if (loopTimer) clearTimeout(loopTimer);
-      setAudioUI(false);
+      ytPlayer.pauseVideo();
     }
   }
 
   audioToggle?.addEventListener('click', toggleAudio);
   heroAudioBtn?.addEventListener('click', toggleAudio);
+  dockPlayBtn?.addEventListener('click', toggleAudio);
+
+  volumeSlider?.addEventListener('input', (e) => {
+    const vol = Number(e.target.value);
+    if (ytPlayer && ytReady) {
+      ytPlayer.setVolume(vol);
+    }
+  });
+
+  dockVideoToggle?.addEventListener('click', () => {
+    if (!ytApiRequested) {
+      loadYouTubeAPI();
+    }
+    const expanded = musicDock.classList.toggle('show-video');
+    dockVideoToggle.setAttribute('aria-expanded', String(expanded));
+  });
+
+  // โหลด YouTube API เตรียมไว้ล่วงหน้าแบบเงียบๆ เมื่อเปิดผ่านเว็บจริง (HTTPS)
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    loadYouTubeAPI();
+  }
 })();

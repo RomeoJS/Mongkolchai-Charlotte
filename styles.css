@@ -1259,6 +1259,149 @@ button {
   line-height: 1.6;
 }
 
+/* FLOATING MUSIC DOCK (YouTube Piano Cover) */
+.music-dock {
+  position: fixed;
+  left: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 650;
+  width: min(320px, calc(100vw - 2rem));
+  border-radius: 10px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(15, 11, 9, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-dock.playing {
+  border-color: rgba(230, 198, 143, 0.55);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(199, 159, 98, 0.16);
+}
+
+.music-dock-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.dock-play-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-bright);
+  background: linear-gradient(135deg, #d7b274 0%, #b38547 100%);
+  color: #120d0a;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.dock-play-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.dock-play-btn .icon-pause {
+  display: none;
+}
+
+.music-dock.playing .dock-play-btn .icon-play {
+  display: none;
+}
+
+.music-dock.playing .dock-play-btn .icon-pause {
+  display: block;
+}
+
+.dock-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.28;
+}
+
+.dock-title {
+  font-family: var(--font-sans-th);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-subtitle {
+  font-family: var(--font-sans-th);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.volume-slider {
+  width: 58px;
+  accent-color: var(--gold-main);
+  cursor: pointer;
+}
+
+.dock-video-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--gold-faint);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.dock-video-toggle:hover,
+.music-dock.show-video .dock-video-toggle {
+  border-color: var(--gold-dim);
+  color: var(--gold-bright);
+  background: rgba(199, 159, 98, 0.14);
+}
+
+/* Keep iframe rendered in layout (collapsed visually) so browsers allow playback smoothly */
+.yt-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  border-top: 1px solid transparent;
+  transition: height 0.35s ease, opacity 0.35s ease, border-color 0.35s ease;
+}
+
+.music-dock.show-video .yt-frame-wrap {
+  height: 170px;
+  opacity: 1;
+  pointer-events: auto;
+  border-top-color: var(--gold-faint);
+}
+
+.yt-frame-wrap iframe {
+  width: 100%;
+  height: 170px;
+  border: 0;
+  display: block;
+}
+
 /* SCROLL REVEAL */
 .reveal {
   opacity: 0;
@@ -1328,5 +1471,16 @@ button {
     width: 38px;
     height: 38px;
     font-size: 1.4rem;
+  }
+
+  .music-dock {
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.9rem;
+    width: auto;
+  }
+
+  .volume-slider {
+    display: none;
   }
 }
