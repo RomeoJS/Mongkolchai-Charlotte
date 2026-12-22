@@ -1374,6 +1374,61 @@ button {
   font-size: 0.84rem;
 }
 
+/* SECRET PRIVATE LETTER PORTAL (P.S.) */
+.secret-portal {
+  max-width: 560px;
+  margin: 3.4rem auto 0;
+  padding: 2rem 1.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 123, 150, 0.34);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(180, 68, 104, 0.16) 0%, transparent 65%),
+    rgba(22, 15, 19, 0.86);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(180, 68, 104, 0.12);
+}
+
+.secret-portal-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: #e49bb2;
+  margin-bottom: 0.65rem;
+}
+
+.secret-portal-text {
+  font-size: 0.96rem;
+  color: #ebd9e1;
+  line-height: 1.8;
+  margin-bottom: 1.35rem;
+}
+
+.secret-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.82rem 1.7rem;
+  border-radius: 999px;
+  border: 1px solid #f0b1c4;
+  background: linear-gradient(135deg, #c65378 0%, #922c4c 100%);
+  color: #fff6f9;
+  font-family: var(--font-sans-th);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(180, 62, 98, 0.35);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.secret-portal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(180, 62, 98, 0.5);
+  filter: brightness(1.07);
+}
+
+.secret-heart {
+  font-size: 0.95rem;
+}
+
 /* LIGHTBOX */
 .lightbox {
   position: fixed;

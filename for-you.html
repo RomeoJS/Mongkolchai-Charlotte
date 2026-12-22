@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ถึงคุณ... คนที่อยู่หลังตัวละครชาร์ลอต</title>
+  <meta name="description" content="จดหมายความในใจส่วนตัว นอกบทบาท จากใจผู้เล่นถึงคนสำคัญ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Cinzel:wght@400;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="for-you.css" />
+</head>
+<body>
+  <!-- Starlight & Celebration Canvas -->
+  <canvas id="starCanvas" class="star-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Top Bar -->
+  <header class="top-bar">
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      <span>กลับไปหน้าเรื่องราว</span>
+    </a>
+
+    <button type="button" class="mini-music-btn" id="musicBtn" aria-pressed="false" title="เปิดเพลง Perfect (Piano Cover)">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-label">เปิดเพลง Perfect คลอ</span>
+    </button>
+  </header>
+
+  <main class="page-wrap">
+    <!-- STAGE 1: SEALED ENVELOPE -->
+    <section class="envelope-stage" id="envelopeStage">
+      <p class="eyebrow">P.S. • OUT OF CHARACTER • PRIVATE NOTE</p>
+      <h1 class="stage-title">ถึงคุณ... คนที่อยู่หลังตัวละครชาร์ลอต</h1>
+      <p class="stage-sub">
+        จดหมายฉบับนี้ไม่ได้เขียนในฐานะ “มงคลชัย”<br />
+        แต่เป็นความในใจจากตัวผมเองที่อยากบอกให้คุณรู้ครับ
+      </p>
+
+      <div class="envelope-shell" id="envelopeShell" role="button" tabindex="0" aria-label="แตะที่ตราประทับเพื่อเปิดอ่านจดหมายความในใจ">
+        <div class="envelope-back"></div>
+        <div class="envelope-paper-peek">
+          <span>For You Only</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+
+        <div class="envelope-seal" aria-hidden="true">
+          <span class="seal-inner">♥</span>
+        </div>
+      </div>
+
+      <button type="button" class="open-btn" id="openEnvelopeBtn">
+        <span>แตะเพื่อเปิดผนึกจดหมาย</span>
+        <span class="heart-dot">♥</span>
+      </button>
+    </section>
+
+    <!-- STAGE 2: UNFOLDED CONFESSION LETTER -->
+    <section class="letter-stage" id="letterStage" aria-hidden="true">
+      <article class="confession-sheet">
+        <div class="sheet-corners" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <header class="sheet-header">
+          <span class="sheet-tag">PRIVATE LETTER • FROM MY HEART</span>
+          <h2>ถึงคุณ... คนที่ทำให้ “ชาร์ลอต” มีชีวิตขึ้นมา</h2>
+          <div class="gold-rule"><span></span><i>✦</i><span></span></div>
+        </header>
+
+        <div class="sheet-body">
+          <p class="fade-line" style="--delay: 0.15s">
+            จริงๆ แล้วเว็บเรื่องราวทั้งหมดก่อนหน้านี้ ผมตั้งใจทำขึ้นเพื่อเก็บความทรงจำดีๆ ระหว่างตัวละครของเราทั้งสองคนเอาไว้... แต่ยิ่งได้ใช้เวลาเล่นโรลด้วยกัน ได้คุยกัน ได้เห็นมุมน่ารักๆ ของคุณผ่านทุกๆ บทบาทที่เราร่วมกันสร้าง ผมก็เริ่มรู้ตัวว่าความรู้สึกดีๆ ที่เกิดขึ้น มันไม่ได้หยุดอยู่แค่ในบทบาทของ “มงคลชัย” กับ “ชาร์ลอต” แล้วคั้บ
+          </p>
+
+          <p class="fade-line highlight-para" style="--delay: 0.35s">
+            ผมอยากบอกคุณตรงๆ จากใจของตัวผมเองเลยนะคั้บว่า <strong>ผมชอบคุณจริงๆ</strong> ชอบเวลาที่ได้คุยกับคุณ ชอบความน่ารักและความใส่ใจของคุณ และทุกครั้งที่ได้ใช้เวลาร่วมกัน มันทำให้วันธรรมดาๆ ของผมมีความสุขขึ้นมากเลยคั้บ
+          </p>
+
+          <p class="fade-line" style="--delay: 0.55s">
+            ผมไม่อยากให้เรื่องราวดีๆ ของเราจบอยู่แค่ในจอ หรือแค่ในดินแดนนครดารา...
+          </p>
+
+          <blockquote class="confession-ask fade-line" style="--delay: 0.75s">
+            “ผมขออนุญาตจีบคุณจริงๆ นอกบทบาทได้ไหมคั้บ?”
+          </blockquote>
+
+          <p class="fade-line" style="--delay: 0.95s">
+            อยากลองทำความรู้จักตัวตนจริงๆ ของคุณให้มากขึ้น อยากเป็นคนที่คอยดูแล คอยรับฟัง และอยู่ข้างๆ คุณในชีวิตจริงด้วยเหมือนกัน ไม่ต้องรีบตอบก็ได้นะคั้บ ผมพร้อมรอและเคารพทุกความรู้สึกของคุณเสมอ
+          </p>
+
+          <p class="fade-line closing-line" style="--delay: 1.15s">
+            ขอบคุณที่เข้ามาทำให้ทั้งในเกมและนอกเกมของผมพิเศษขึ้นมากขนาดนี้นะคั้บ
+          </p>
+        </div>
+
+        <footer class="sheet-footer fade-line" style="--delay: 1.3s">
+          <p class="signature">— จากคนที่ตั้งใจทำเว็บนี้ให้คุณคนเดียว</p>
+          <p class="signature-sub">Out of Character • ด้วยความจริงใจทั้งหมด</p>
+        </footer>
+
+        <!-- Interactive Reply Form -->
+        <div class="reply-box fade-line" style="--delay: 1.45s">
+          <p class="reply-prompt">ถ้าอ่านจบแล้ว... ตอบคำถามผมตรงนี้ได้เลยนะคั้บ</p>
+
+          <form class="reply-form" id="replyForm" novalidate>
+            <div class="reply-buttons" role="radiogroup" aria-label="เลือกคำตอบ">
+              <button type="button" class="reply-btn reply-btn--yes" data-reply="yes" aria-pressed="false">
+                <span>อนุญาตให้จีบได้คั้บ</span>
+                <i>♥</i>
+              </button>
+              <button type="button" class="reply-btn reply-btn--shy" data-reply="shy" aria-pressed="false">
+                <span>ขอคิดดูก่อนนะ (แต่แอบยิ้มอยู่)</span>
+                <i>✦</i>
+              </button>
+            </div>
+
+            <div class="reply-input-group">
+              <label for="replyMessage" class="reply-label">ข้อความที่อยากบอกผม (เขียนอะไรก็ได้เลยคั้บ)</label>
+              <textarea
+                id="replyMessage"
+                name="message"
+                class="reply-textarea"
+                rows="4"
+                maxlength="1000"
+                placeholder="พิมพ์คำตอบหรือความในใจที่อยากบอกผมตรงนี้ได้เลยนะคั้บ..."
+              ></textarea>
+              <div class="reply-meta-row">
+                <span class="reply-selected-badge" id="selectedChoiceBadge">ยังไม่ได้เลือกคำตอบด้านบน (เลือกหรือไม่เลือกก็ได้คั้บ)</span>
+                <span class="char-count" id="charCount">0 / 1000</span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-reply-btn" id="submitReplyBtn">
+              <span>ส่งคำตอบให้ผม</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="reply-toast" id="replyToast" role="status" aria-live="polite"></div>
+
+          <!-- Pretty Summary Card after Submit -->
+          <div class="reply-receipt" id="replyReceipt" hidden>
+            <p class="receipt-eyebrow">บันทึกคำตอบของคุณเรียบร้อยแล้ว ✦</p>
+            <p class="receipt-choice" id="receiptChoice"></p>
+            <blockquote class="receipt-message" id="receiptMessage"></blockquote>
+            <div class="receipt-actions">
+              <button type="button" class="copy-reply-btn" id="copyReplyBtn">คัดลอกคำตอบส่งในแชท</button>
+              <button type="button" class="edit-reply-btn" id="editReplyBtn">แก้ไขคำตอบ</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="bottom-nav">
+        <button type="button" class="ghost-btn" id="rewrapBtn">พับเก็บจดหมาย</button>
+        <a href="index.html" class="ghost-btn">กลับไปอ่านเรื่องราวอีกครั้ง</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden/Collapsible YouTube Audio Mount -->
+  <div class="yt-hidden-dock" id="ytDock">
+    <div id="ytPlayerForYou"></div>
+  </div>
+
+  <script src="for-you.js"></script>
+</body>
+</html>
